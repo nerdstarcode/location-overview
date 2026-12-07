@@ -27,6 +27,8 @@ function toDraft(config: AzureConfig) {
     pointTypes: config.pointTypes.join(', '),
     testRunsIncludeAutomated: config.testRunsIncludeAutomated,
     testRunsOnlySprintIteration: config.testRunsOnlySprintIteration,
+    initiativeType: config.initiativeType,
+    benefitType: config.benefitType,
   }
 }
 
@@ -52,6 +54,8 @@ function draftToConfig(draft: Draft, fallback: AzureConfig): AzureConfig {
     pointTypes: parsePointTypes(draft.pointTypes),
     testRunsIncludeAutomated: draft.testRunsIncludeAutomated,
     testRunsOnlySprintIteration: draft.testRunsOnlySprintIteration,
+    initiativeType: draft.initiativeType.trim() || fallback.initiativeType,
+    benefitType: draft.benefitType.trim() || fallback.benefitType,
   }
 }
 
@@ -138,6 +142,20 @@ export function AzureTokenForm({ initialConfig, onSave, onTest, onClear }: Azure
         onChange={(e) => setDraft({ ...draft, pointTypes: e.target.value })}
         helperText="Separados por vírgula. Tasks e Test Cases ficam de fora para não contar em dobro."
       />
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+        <TextField
+          label="Tipo de Iniciativa"
+          value={draft.initiativeType}
+          onChange={(e) => setDraft({ ...draft, initiativeType: e.target.value })}
+          helperText="Nome do work item type no processo (padrão: Iniciativa)"
+        />
+        <TextField
+          label="Tipo de Beneficio"
+          value={draft.benefitType}
+          onChange={(e) => setDraft({ ...draft, benefitType: e.target.value })}
+          helperText="Filho da Iniciativa, ligado por Parent/Child (padrão: Beneficio)"
+        />
+      </div>
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
         <TextField
           label="QA — mínimo (% da sprint)"

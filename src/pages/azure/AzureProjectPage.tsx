@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { Select } from '../../components/atoms/Select/Select'
 import { Button } from '../../components/atoms/Button/Button'
 import { Chip } from '../../components/atoms/Chip/Chip'
@@ -51,6 +51,7 @@ export function AzureProjectPage() {
     cancelIterationsSync,
   } = useAzureProject()
   const navigate = useNavigate()
+  const { projectId = '' } = useParams()
   const [syncMessage, setSyncMessage] = useState<string | null>(null)
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set())
   const [batchMessage, setBatchMessage] = useState<string | null>(null)
@@ -127,6 +128,9 @@ export function AzureProjectPage() {
           </label>
           <Button type="button" onClick={handleSync} disabled={!members.data || !iterations.data}>
             Sincronizar squad, pessoas e sprints
+          </Button>
+          <Button type="button" variant="secondary" onClick={() => navigate(`/azure/${encodeURIComponent(projectId)}/iniciativas`)}>
+            Iniciativas × Beneficios
           </Button>
         </div>
         {syncMessage && (

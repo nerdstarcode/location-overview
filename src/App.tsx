@@ -16,6 +16,7 @@ import { AzureProjectsPage } from './pages/azure/AzureProjectsPage'
 import { AzureProjectLayout } from './pages/azure/AzureProjectLayout'
 import { AzureProjectPage } from './pages/azure/AzureProjectPage'
 import { SprintAnalysisPage } from './pages/azure/SprintAnalysisPage'
+import { InitiativesPage } from './modules/initiatives/ui/InitiativesPage'
 
 function App() {
   return (
@@ -39,6 +40,7 @@ function App() {
               <Route index element={<AzureProjectsPage />} />
               <Route path=":projectId" element={<AzureProjectLayout />}>
                 <Route index element={<AzureProjectPage />} />
+                <Route path="iniciativas" element={<InitiativesPage />} />
                 <Route path=":teamId/:iterationId" element={<SprintAnalysisPage />} />
               </Route>
             </Route>

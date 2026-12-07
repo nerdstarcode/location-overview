@@ -17,6 +17,10 @@ export interface AzureConfig {
   testRunsIncludeAutomated: boolean
   /** Busca os resultados só dos runs com a iteration dentro da sprint do time. */
   testRunsOnlySprintIteration: boolean
+  /** Nome do work item type de Iniciativa no processo (tela de Iniciativas). */
+  initiativeType: string
+  /** Nome do work item type de Beneficio; o vínculo é Iniciativa (pai) → Beneficio (filho). */
+  benefitType: string
 }
 
 export const DEFAULT_AZURE_CONFIG: AzureConfig = {
@@ -29,6 +33,8 @@ export const DEFAULT_AZURE_CONFIG: AzureConfig = {
   pointTypes: ['User Story', 'Bug', 'Enabler'],
   testRunsIncludeAutomated: false,
   testRunsOnlySprintIteration: true,
+  initiativeType: 'Iniciativa',
+  benefitType: 'Beneficio',
 }
 
 // O backup (backupStorage) leva esta configuração sem o PAT e, ao importar, mantém o PAT já salvo.
