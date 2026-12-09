@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Outlet } from 'react-router-dom'
-import { ChartColumn, ClipboardList, Cloud, Layers, LayoutDashboard, LayoutGrid, Menu, SlidersHorizontal, UserRound, Users, UsersRound } from 'lucide-react'
+import { CalendarRange, ChartColumn, ClipboardList, Cloud, Layers, LayoutDashboard, LayoutGrid, LayoutPanelTop, Menu, Settings, SlidersHorizontal, Target, UserRound, Users, UsersRound } from 'lucide-react'
 import { Sidebar } from '../../organisms/Sidebar/Sidebar'
 import { NavItem } from '../../molecules/NavItem/NavItem'
 import { NavGroup } from '../../molecules/NavGroup/NavGroup'
@@ -45,7 +45,13 @@ export function AppShell() {
         <NavItem to="/pessoas" label="Pessoas" icon={Users} />
         <NavItem to="/squads" label="Squads" icon={Layers} />
         <NavItem to="/niveis" label="Níveis" icon={SlidersHorizontal} />
-        <NavItem to="/azure" label="Azure DevOps" icon={Cloud} />
+        <NavGroup label="Azure DevOps" icon={Cloud} basePath="/azure">
+          <NavItem to="/azure/configuracao" label="Configuração" icon={Settings} />
+          <NavItem to="/azure" label="Sprints" icon={CalendarRange} exact />
+          <p className="px-3 pt-3 pb-1 text-[10px] font-medium tracking-wide text-[var(--text)] uppercase opacity-60">Visões</p>
+          <NavItem to="/azure/visoes/iniciativas" label="Iniciativas" icon={Target} />
+          <NavItem to="/azure/visoes/executiva" label="Visão Executiva" icon={LayoutPanelTop} />
+        </NavGroup>
       </Sidebar>
 
       <div className="flex min-w-0 flex-1 flex-col">

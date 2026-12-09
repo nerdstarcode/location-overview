@@ -132,6 +132,9 @@ export function AzureProjectPage() {
           <Button type="button" variant="secondary" onClick={() => navigate(`/azure/${encodeURIComponent(projectId)}/iniciativas`)}>
             Iniciativas × Beneficios
           </Button>
+          <Button type="button" variant="secondary" onClick={() => navigate(`/azure/${encodeURIComponent(projectId)}/executiva`)}>
+            Visão Executiva
+          </Button>
         </div>
         {syncMessage && (
           <p role="status" className="text-sm text-[var(--text-h)]">

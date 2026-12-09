@@ -3,6 +3,8 @@ import { ListBenefitsOfInitiative } from '../application/ListBenefitsOfInitiativ
 import { ListInitiatives } from '../application/ListInitiatives'
 import { ListTypeFields } from '../application/ListTypeFields'
 import { ManageVisibleColumns } from '../application/ManageVisibleColumns'
+import { PontosDeAtencao } from '../application/PontosDeAtencao'
+import { VisaoExecutiva } from '../application/VisaoExecutiva'
 import { AzureFieldCatalogRepository } from './AzureFieldCatalogRepository'
 import { AzureInitiativeRepository } from './AzureInitiativeRepository'
 import { LocalColumnPreferences } from './LocalColumnPreferences'
@@ -12,6 +14,7 @@ export interface InitiativesModule {
   listBenefits: ListBenefitsOfInitiative
   listTypeFields: ListTypeFields
   columns: ManageVisibleColumns
+  executive: VisaoExecutiva
 }
 
 /** Ponto de composição: liga os casos de uso às implementações do Azure DevOps e ao localStorage. */
@@ -23,5 +26,9 @@ export function createInitiativesModule(config: AzureConfig, project: string): I
     listBenefits: new ListBenefitsOfInitiative(initiatives),
     listTypeFields: new ListTypeFields(fields),
     columns: new ManageVisibleColumns(new LocalColumnPreferences()),
+    executive: new VisaoExecutiva(initiatives, fields, new PontosDeAtencao(), {
+      initiativeType: config.initiativeType,
+      benefitType: config.benefitType,
+    }),
   }
 }

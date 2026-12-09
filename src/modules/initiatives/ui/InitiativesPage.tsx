@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { Button } from '../../../components/atoms/Button/Button'
 import { RequestState } from '../../../components/molecules/RequestState/RequestState'
@@ -9,6 +9,7 @@ import { FieldsMapping } from './FieldsMapping'
 import { InitiativeList, type FieldColumn } from './InitiativeList'
 import { useBenefits, useInitiatives, useTypeFields, useVisibleColumns } from './hooks/useInitiativeData'
 import type { WorkItemField } from '../domain/models'
+import { rememberProject } from './lastProject'
 
 type Tab = 'items' | 'fields'
 
@@ -36,6 +37,7 @@ export function InitiativesPage() {
   const [search, setSearch] = useState('')
   const [stateFilter, setStateFilter] = useState<StateFilter>('active')
 
+  useEffect(() => rememberProject(projectId), [projectId])
   const initiatives = useInitiatives(projectId)
   const initiativeFields = useTypeFields(projectId, config.initiativeType)
   const benefitFields = useTypeFields(projectId, config.benefitType)

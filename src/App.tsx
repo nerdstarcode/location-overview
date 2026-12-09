@@ -17,6 +17,8 @@ import { AzureProjectLayout } from './pages/azure/AzureProjectLayout'
 import { AzureProjectPage } from './pages/azure/AzureProjectPage'
 import { SprintAnalysisPage } from './pages/azure/SprintAnalysisPage'
 import { InitiativesPage } from './modules/initiatives/ui/InitiativesPage'
+import { ExecutivePage } from './modules/initiatives/ui/ExecutivePage'
+import { ProjectPicker } from './modules/initiatives/ui/ProjectPicker'
 
 function App() {
   return (
@@ -38,9 +40,12 @@ function App() {
             <Route path="configuracao" element={<AzureSettingsPage />} />
             <Route element={<RequireAzureConfig />}>
               <Route index element={<AzureProjectsPage />} />
+              <Route path="visoes/iniciativas" element={<ProjectPicker view="iniciativas" title="Iniciativas × Benefícios" />} />
+              <Route path="visoes/executiva" element={<ProjectPicker view="executiva" title="Visão Executiva" />} />
               <Route path=":projectId" element={<AzureProjectLayout />}>
                 <Route index element={<AzureProjectPage />} />
                 <Route path="iniciativas" element={<InitiativesPage />} />
+                <Route path="executiva" element={<ExecutivePage />} />
                 <Route path=":teamId/:iterationId" element={<SprintAnalysisPage />} />
               </Route>
             </Route>
